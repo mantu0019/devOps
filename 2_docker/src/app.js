@@ -10,6 +10,7 @@ app.get("/", (req, res) => {
     const data = [
         { name: "mantu kumar" },
         { name: "vishal kumar" },
+        { name: "kumar kumar" },
     ]
 
 
@@ -17,6 +18,15 @@ app.get("/", (req, res) => {
         data
     })
 
+});
+
+
+app.get("/health", (req, res) => {
+    const health = "health is ok"
+
+    res.status(201).json({
+        health
+    })
 })
 
 
