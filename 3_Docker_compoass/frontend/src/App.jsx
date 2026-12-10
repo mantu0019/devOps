@@ -16,9 +16,9 @@ const App = () => {
   return (
     <div className=" text-3xl">
       <div className="">
-        {userData.map((data) => {
+        {userData.map((data, key) => {
           return (
-            <div key={data.id} className="">
+            <div key={key} className="">
               {data.name}
             </div>
           );

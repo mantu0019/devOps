@@ -4,7 +4,6 @@ import helmet from "helmet";
 
 const app = express();
 
-
 app.use(
   helmet({
     // 1. Cross-Site Scripting (XSS)
@@ -63,14 +62,14 @@ app.use(
 
     // 11. Legacy XSS Filter
     xssFilter: false,
-  })
+  }),
 );
 
 // 12. Permissions Policy
 app.use((req, res, next) => {
   res.setHeader(
     "Permissions-Policy",
-    "camera=(), microphone=(), geolocation=()"
+    "camera=(), microphone=(), geolocation=()",
   );
 
   next();
@@ -94,7 +93,19 @@ app.get("/data", (req, res) => {
     { name: "vishal kumar" },
     { name: "darwin kumar" },
     { name: "johnny json" },
+    { name: "rahul kumar" },
+    { name: "rohit sharma" },
+    { name: "amit kumar" },
+    { name: "sumit singh" },
+    { name: "ankit kumar" },
+    { name: "vikash kumar" },
+    ...Array.from({ length: 9990 }, (_, i) => ({
+      name: `user ${i + 11}`,
+    })),
   ];
+
+  console.log(users);
+  console.log(users.length); // 10000
 
   return res.status(201).json({
     message: "good",
